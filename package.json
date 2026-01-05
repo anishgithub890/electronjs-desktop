@@ -1,0 +1,33 @@
+{
+  "name": "electronjs-desktop",
+  "version": "1.0.0",
+  "description": "Electron.js desktop application with TypeScript",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "build": "tsc && npm run build:css && npm run copy:static",
+    "build:css": "postcss src/renderer/tailwind.css -o dist/renderer/tailwind.css",
+    "copy:static": "node scripts/copy-static.js",
+    "start": "npm run build && electron .",
+    "dev": "npm run build && electron .",
+    "web": "npm run build && node server.js",
+    "web:dev": "node server.js",
+    "watch": "tsc --watch",
+    "watch:css": "postcss src/renderer/tailwind.css -o dist/renderer/tailwind.css --watch"
+  },
+  "keywords": [
+    "electron",
+    "typescript",
+    "desktop"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "autoprefixer": "^10.4.23",
+    "electron": "^28.0.0",
+    "postcss": "^8.5.6",
+    "postcss-cli": "^11.0.1",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.3.3"
+  }
+}

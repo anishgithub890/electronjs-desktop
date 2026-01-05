@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Discord-like scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #202225;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1a1c1f;
+}
+
+/* Server icon hover effect */
+.server-icon {
+  position: relative;
+}
+
+.server-icon::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 0;
+  background: white;
+  border-radius: 0 4px 4px 0;
+  transition: height 0.2s ease;
+}
+
+.server-icon:hover::before,
+.server-icon.active::before {
+  height: 40px;
+}
+
+.server-icon.active {
+  background: #5865f2 !important;
+  border-radius: 16px;
+}
+
+/* Channel item active state */
+.channel-item.active {
+  background: #393c43;
+  color: white;
+}
+
+.channel-item.active span:first-child {
+  color: white;
+}
+
+/* Message group styling */
+.message-group {
+  position: relative;
+}
+
+.message-group:hover {
+  background: rgba(4, 4, 5, 0.07);
+  margin: 0 -16px;
+  padding: 0 16px;
+  border-radius: 4px;
+}
+
+/* User item hover */
+.user-item:hover {
+  background: #34373c;
+}
+
+/* Smooth transitions */
+* {
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Input focus styles */
+#message-input:focus {
+  outline: none;
+}
+
+/* Custom scrollbar for messages */
+#messages-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+#messages-container::-webkit-scrollbar-thumb {
+  background: #202225;
+  border-radius: 4px;
+}
+
+#messages-container::-webkit-scrollbar-thumb:hover {
+  background: #1a1c1f;
+}
+
+/* Channel category styling */
+.channel-category {
+  user-select: none;
+  cursor: default;
+}
+
+.user-category {
+  user-select: none;
+  cursor: default;
+}
+
+/* Message timestamp hover */
+.message-group:hover .text-discord-text-secondary {
+  opacity: 1;
+}
+
+/* Server divider */
+.server-icon + .w-12 {
+  margin: 4px 0;
+}
+
+/* Smooth animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-group {
+  animation: slideIn 0.2s ease-out;
+}
